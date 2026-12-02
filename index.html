@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="description" content="초등 실과 '동물 기르기' 반려견 돌봄 시뮬레이션 · 개인정보를 수집하지 않는 학습·평가 도구">
+<meta name="description" content="초등 실과 '동물 기르기' 반려견 돌봄 시뮬레이션 · 개인정보를 수집하지 않는 학습 도구">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; font-src https://cdn.jsdelivr.net; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
 <meta name="color-scheme" content="light">
@@ -209,7 +209,7 @@ body[data-tod="eve"] .bg-tint{background:rgba(70,50,150,.26)}
   .cart-bar .btn{min-height:46px;font-size:16px;padding:8px 18px}
 }
 @media (min-width:861px){.tabs{flex-wrap:wrap;overflow:visible}.cart-dim{display:none!important}.cart{position:sticky;top:0;max-height:100dvh}}
-@media (max-width:760px){#screen-quiz.active,#screen-persuade.active,#screen-ending.active,#screen-reflect.active{padding-top:64px}}
+@media (max-width:760px){#screen-quiz.active,#screen-persuade.active,#screen-ending.active{padding-top:64px}}
 
 /* ===== 게임 화면 ===== */
 #screen-game.active{display:grid;grid-template-columns:1fr 280px;grid-template-rows:auto 1fr auto;gap:10px;padding:10px;height:100vh;height:100dvh;align-items:stretch;justify-content:stretch}
@@ -415,17 +415,6 @@ table.simple th{background:#FAF7FB;font-weight:800}
 @media (max-height:620px) and (min-width:761px){ .dog-wrap svg{width:min(32vh,220px)} .act{min-height:56px} }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
-/* ===== 인쇄 ===== */
-@media print{
-  @page{size:A4;margin:12mm}
-  body{background:#fff!important}
-  .bg-world,.top-tools,.report-tools,.toast-wrap,.overlay,.screen:not(#screen-report),.no-print{display:none!important}
-  #screen-report{display:block!important;padding:0!important;min-height:0}
-  .sheet{box-shadow:none;border-radius:0;padding:0;max-width:none}
-  .sec{break-inside:avoid}
-  .lv,.code-box,.total,.chart-legend i,.tip i{-webkit-print-color-adjust:exact;print-color-adjust:exact}
-  details.tbl{display:none}
-}
 </style>
 </head>
 <body data-stage="0" data-tod="pm">
@@ -466,16 +455,10 @@ table.simple th{background:#FAF7FB;font-weight:800}
     <label class="field-label" for="dog-name">우리 강아지 이름을 지어 줘! 🐕</label>
     <input class="text-input" id="dog-name" type="text" maxlength="8" autocomplete="off" spellcheck="false" placeholder="예: 초코, 복실이, 구름이">
     <p class="muted" style="margin-top:6px">내 이름이 아니라 <b>강아지 이름</b>을 적어요. (8글자까지)</p>
-    <div class="mode-pick" id="mode-pick" role="group" aria-label="모드 고르기">
-      <button class="mode-opt" data-mode="practice" aria-pressed="true"><b>🌱 연습 모드</b><span>틀리면 다시 도전할 수 있어요.</span></button>
-      <button class="mode-opt test" data-mode="test" aria-pressed="false"><b>📝 평가 모드</b><span>처음 고른 답이 기록되고, 결과 코드가 나와요.</span></button>
-    </div>
-    <p class="muted" id="mode-locked" hidden></p>
     <button class="btn block" id="btn-start" style="margin-top:12px">🐾 함께하기 시작!</button>
   </section>
   <div class="title-foot">
     <p class="privacy-note">🔒 이름·번호 같은 개인정보를 받지 않고, 어떤 기록도 인터넷으로 보내지 않아요.</p>
-    <button class="link-btn" id="btn-teacher">👩‍🏫 선생님용 안내 · 결과 코드 확인</button>
   </div>
 </main>
 
@@ -485,7 +468,6 @@ table.simple th{background:#FAF7FB;font-weight:800}
     <div class="q-head">
       <span class="chip" id="quiz-count">퀴즈 1/8</span>
       <div class="progress" aria-hidden="true"><i id="quiz-bar"></i></div>
-      <span class="chip" id="quiz-mode"></span>
     </div>
     <div class="q-icon" id="quiz-icon" aria-hidden="true"></div>
     <h2 class="q-text" id="quiz-q"></h2>
@@ -552,7 +534,6 @@ table.simple th{background:#FAF7FB;font-weight:800}
       <span class="dog-name">🐾 <span id="g-name"></span></span>
       <span class="chip" id="g-stage"></span>
       <span class="chip" id="g-month"></span>
-      <span class="chip" id="g-mode"></span>
       <span class="slots" id="g-slots" aria-label=""></span>
       <span class="g-tools" id="g-tools"></span>
     </div>
@@ -592,34 +573,8 @@ table.simple th{background:#FAF7FB;font-weight:800}
     <div class="album" id="end-album" aria-hidden="true"></div>
     <p id="end-desc" style="color:var(--ink-2);line-height:1.7"></p>
     <div class="end-stats" id="end-stats"></div>
-    <button class="btn block" id="btn-to-reflect">📝 돌아보기 쓰고 결과 보기</button>
+    <button class="btn block" id="btn-new">🔄 처음부터 다시 하기</button>
   </section>
-</main>
-
-<!-- 성찰 -->
-<main id="screen-reflect" class="screen">
-  <section class="card reflect-card" aria-labelledby="ref-title">
-    <h2 id="ref-title" style="font-size:24px;color:var(--brown);text-align:center">📝 돌아보기</h2>
-    <p class="muted" style="text-align:center;margin-bottom:16px" id="ref-sub"></p>
-    <div id="ref-list"></div>
-    <p class="muted" style="margin-bottom:12px">🔒 여기 쓴 글은 이 화면과 결과지에만 보여요. 이름·전화번호 같은 개인정보는 쓰지 마세요.</p>
-    <button class="btn block" id="btn-to-report">결과 확인하기 →</button>
-  </section>
-</main>
-
-<!-- 결과지 -->
-<main id="screen-report" class="screen">
-  <div class="report-tools no-print">
-    <button class="btn small blue" id="btn-print">🖨️ 인쇄 · PDF로 저장</button>
-    <button class="btn small green" id="btn-copy">📋 결과 복사하기</button>
-    <button class="btn small ghost" id="btn-new">🔄 처음부터 다시</button>
-  </div>
-  <article class="sheet" id="sheet"></article>
-</main>
-
-<!-- 교사용 -->
-<main id="screen-teacher" class="screen">
-  <div class="t-wrap" id="teacher"></div>
 </main>
 
 <!-- 모달 -->
@@ -900,99 +855,10 @@ const EVENTS = [
     why: '밥을 잘 안 먹는 것은 아프다는 신호일 수도 있어요. 나이에 맞는 사료로 바꾸고, 수의사와 상의해요.' }
 ];
 
-const REFLECTIONS = [
-  { q: '강아지를 돌보면서 가장 어려웠던 점은 무엇이었고, 어떻게 해결했나요?', ph: '예: 배고픔과 청결을 함께 챙기기 어려웠는데, 돌봄 일지를 보면서 순서를 정했어요.' },
-  { q: '실제로 반려동물을 기른다면 꼭 지킬 약속 두 가지를 써 보세요.', ph: '예: 매일 저녁 산책을 시킨다. 산책할 때 배변봉투를 꼭 챙긴다.' },
-  { q: '동물을 기를 때 필요한 마음가짐은 무엇이라고 생각하나요? 그 까닭도 써 보세요.', ph: '예: 끝까지 책임지는 마음이 필요하다. 왜냐하면…' }
-];
-
-const LEVELS = ['노력 요함', '보통', '잘함', '매우 잘함'];
-const AREAS = [
-  { key: 'know', name: '지식', icon: '📚', what: '반려견 기르기에 필요한 기초 지식', desc: [
-    '반려견을 기를 때 필요한 기초 지식을 더 익혀야 해요.',
-    '반려견 기르기의 기초 지식을 어느 정도 알고 있어요.',
-    '반려견의 건강·먹이·법적 의무를 대부분 바르게 알고 있어요.',
-    '반려견의 건강·먹이·법적 의무·예절을 정확하게 알고 있어요.'] },
-  { key: 'plan', name: '준비·계획', icon: '🗒️', what: '가족 설득과 용품·비용 계획', desc: [
-    '돌봄 역할과 비용을 계획하는 연습이 더 필요해요.',
-    '돌봄 역할이나 비용 중 일부를 계획할 수 있어요.',
-    '돌봄 역할과 비용을 대체로 알맞게 계획했어요.',
-    '돌봄 역할을 구체적으로 약속하고, 필수 용품과 병원비까지 알맞게 계획했어요.'] },
-  { key: 'care', name: '돌봄 실천', icon: '🐶', what: '배부름·청결·행복·체력을 고르게 돌보기', desc: [
-    '강아지의 상태를 살피며 돌보는 연습이 더 필요해요.',
-    '강아지를 돌보았지만 몇몇 상태를 놓친 때가 있었어요.',
-    '강아지의 상태를 살피며 대체로 고르게 돌보았어요.',
-    '강아지의 상태를 꾸준히 살피며 모든 면을 고르게 잘 돌보았어요.'] },
-  { key: 'judge', name: '상황 판단', icon: '⚡', what: '돌발 상황에서 알맞은 선택', desc: [
-    '여러 상황에서 강아지와 이웃을 위한 선택을 더 연습해야 해요.',
-    '일부 상황에서 알맞은 선택을 했어요.',
-    '대부분의 상황에서 강아지의 건강과 이웃을 생각한 선택을 했어요.',
-    '거의 모든 상황에서 강아지의 건강·안전과 이웃을 배려한 선택을 했어요.'] }
-];
-
-// ===== 평가 · 결과 코드 (DOM 없음) =====
-function levelKnow(n) { return n >= 8 ? 3 : n >= 6 ? 2 : n >= 4 ? 1 : 0; }
-function levelPlan(pers, reserveOk) { const p = pers + (reserveOk ? 1 : 0); return p >= 4 ? 3 : p >= 3 ? 2 : p >= 2 ? 1 : 0; }
-function levelCare(score, minAvg, danger) {
-  if (score >= 80 && minAvg >= 65 && danger <= 1) return 3;
-  if (score >= 70 && minAvg >= 50) return 2;
-  if (score >= 55) return 1;
-  return 0;
-}
-function levelJudge(n) { return n >= 11 ? 3 : n >= 9 ? 2 : n >= 6 ? 1 : 0; }
-function levelTotal(sum) { return sum >= 11 ? 3 : sum >= 8 ? 2 : sum >= 5 ? 1 : 0; }
-const popcount = m => { let c = 0; while (m) { c += m & 1; m >>= 1; } return c; };
-
-// r: {mode, attempt, quizMask, persMask, reserve, careScore, minAvg, danger, mistakes, eventMask}
-function evaluate(r) {
-  const know = levelKnow(popcount(r.quizMask));
-  const plan = levelPlan(popcount(r.persMask), r.reserve >= 20 || !!r.ins);
-  const care = levelCare(r.careScore, r.minAvg, r.danger);
-  const judge = levelJudge(popcount(r.eventMask));
-  return { know, plan, care, judge, total: levelTotal(know + plan + care + judge) };
-}
-
-const B32 = '0123456789ABCDEFGHJKMNPQRSTVWXYZ';
-const CODE_SALT = 'lanpet-dog-2026';
-const FIELDS = [['ver', 3], ['mode', 1], ['attempt', 3], ['quizMask', 8], ['persMask', 3], ['reserve', 6], ['careScore', 7], ['minAvg', 7], ['danger', 4], ['mistakes', 4], ['eventMask', 12], ['ins', 1], ['nonce', 1]]; // 60 bits
-function fnv(str) { let h = 0x811c9dc5; for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; } return h >>> 0; }
-
-function encodeResult(r) {
-  let p = 0n;
-  const v = { ver: 2, nonce: Math.floor(Math.random() * 2), ...r, ins: r.ins ? 1 : 0 };
-  for (const [k, bits] of FIELDS) {
-    const max = (1 << bits) - 1;
-    const x = Math.max(0, Math.min(max, Math.round(v[k] || 0)));
-    p = (p << BigInt(bits)) | BigInt(x);
-  }
-  const chk = BigInt(fnv(p.toString(36) + CODE_SALT) & 0xFFFFF);
-  let n = (p << 20n) | chk, s = '';
-  for (let i = 0; i < 16; i++) { s = B32[Number(n & 31n)] + s; n >>= 5n; }
-  return s.match(/.{4}/g).join('-');
-}
-
-function decodeResult(code) {
-  const c = String(code).toUpperCase().replace(/[\s-]/g, '').replace(/O/g, '0').replace(/[IL]/g, '1');
-  if (c.length !== 16) return { ok: false, err: '코드는 16글자예요.' };
-  let n = 0n;
-  for (const ch of c) { const i = B32.indexOf(ch); if (i < 0) return { ok: false, err: '쓸 수 없는 글자가 있어요.' }; n = (n << 5n) | BigInt(i); }
-  const chk = n & 0xFFFFFn, p = n >> 20n;
-  if (BigInt(fnv(p.toString(36) + CODE_SALT) & 0xFFFFF) !== chk) return { ok: false, err: '코드가 올바르지 않아요. 잘못 옮겨 적었는지 확인해 주세요.' };
-  const out = {}; let q = p;
-  for (let i = FIELDS.length - 1; i >= 0; i--) { const [k, bits] = FIELDS[i]; out[k] = Number(q & BigInt((1 << bits) - 1)); q >>= BigInt(bits); }
-  if (out.ver === 1) out.ins = 0; // 1판 코드: 보험 없음
-  else if (out.ver !== 2) return { ok: false, err: '다른 버전의 코드예요.' };
-  out.mode = out.mode ? 'test' : 'practice';
-  return { ok: true, r: out, ev: evaluate(out) };
-}
-
-
 // ===== APP (화면 · 상호작용) =====
 const $ = id => document.getElementById(id);
 const SAVE_KEY = 'lanpet.v2.save';
 const PREF_KEY = 'lanpet.v2.prefs';
-const ATTEMPT_KEY = 'lanpet.v2.attempts';
-const TEACHER_KEY = 'lanpet.v2.teacher';
 const STAT_META = {
   happiness: { label: '행복', icon: '💖', color: 'var(--c-happiness)', hex: '#e87ba4' },
   fullness: { label: '배부름', icon: '🍗', color: 'var(--c-fullness)', hex: '#eda100' },
@@ -1033,20 +899,16 @@ function cleanName(s) { return s.replace(/[<>&"'`\\\/{}\[\]]/g, '').replace(/\s+
 // ---------- 상태 ----------
 let G = null;
 const prefs = Object.assign({ muted: false }, store.get(PREF_KEY) || {});
-const params = new URLSearchParams(location.search);
-const LOCK = ['test', 'practice'].includes(params.get('mode')) ? params.get('mode') : null;
-let pickedMode = LOCK || 'practice';
 let busy = false;
 
-function freshGame(name, mode) {
+function freshGame(name) {
   return {
-    v: 2, mode, dogName: name, screen: 'quiz', startedAt: Date.now(), attempt: 0,
+    v: 2, dogName: name, screen: 'quiz', startedAt: Date.now(),
     quiz: { order: shuffle(QUIZZES.map((_, i) => i)), idx: 0, first: QUIZZES.map(() => null) },
     pers: { idx: 0, first: PERSUADES.map(() => null) },
     shop: { budget: 0, items: [] },
     reserve: 0, vetPaid: 0, vetShort: 0,
     care: null, events: {}, diary: [],
-    reflection: REFLECTIONS.map(() => ''),
     result: null
   };
 }
@@ -1133,16 +995,11 @@ function show(id) {
   $('screen-' + id).classList.add('active');
   $('btn-home').hidden = (id === 'title');
   (id === 'game' ? $('g-tools') : $('top-tools')).append($('btn-mute'), $('btn-home'));
-  if (G && id !== 'title' && id !== 'teacher') { G.screen = id; save(); }
+  if (G && id !== 'title') { G.screen = id; save(); }
   window.scrollTo(0, 0);
   const h = $('screen-' + id).querySelector('h1,h2');
   if (h && id !== 'game') { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); }
 }
-function modeChip(node) {
-  node.className = 'chip ' + G.mode;
-  node.textContent = G.mode === 'test' ? '📝 평가 모드' : '🌱 연습 모드';
-}
-
 // ---------- 강아지 그림 ----------
 function dogSVG(st, mood) {
   const P = [{ b: '#F6C98B', d: '#D39A55', s: .8 }, { b: '#F2B467', d: '#C07F3C', s: .92 }, { b: '#E9A85A', d: '#A96D32', s: 1.04 }, { b: '#E5CDA6', d: '#B89C77', s: 1.0 }][st];
@@ -1173,22 +1030,13 @@ function renderTitle() {
   const saved = store.get(SAVE_KEY);
   const box = $('resume-box');
   if (saved && saved.v === 2 && saved.screen && saved.screen !== 'title') {
-    const where = { quiz: '사전 퀴즈', persuade: '가족 설득', shop: '용품 준비', game: '돌봄', ending: '견생 엔딩', reflect: '돌아보기', report: '결과지' }[saved.screen] || '';
+    const where = { quiz: '사전 퀴즈', persuade: '가족 설득', shop: '용품 준비', game: '돌봄', ending: '견생 엔딩' }[saved.screen] || '';
     const stageTxt = saved.care && saved.screen === 'game' ? ` (${STAGES[saved.care.stage].name} ${saved.care.month}달째)` : '';
-    $('resume-text').textContent = `🐶 ${saved.dogName} · ${saved.mode === 'test' ? '평가' : '연습'} 모드 · ${where}${stageTxt} 하던 중이에요.`;
+    $('resume-text').textContent = `🐶 ${saved.dogName} · ${where}${stageTxt} 하던 중이에요.`;
     box.hidden = false;
   } else box.hidden = true;
-  document.querySelectorAll('.mode-opt').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.mode === pickedMode)));
-  if (LOCK) {
-    $('mode-pick').hidden = true; $('mode-locked').hidden = false;
-    $('mode-locked').textContent = LOCK === 'test' ? '📝 선생님이 정해 준 평가 모드예요. 처음 고른 답이 기록되고, 마지막에 결과 코드가 나와요.' : '🌱 선생님이 정해 준 연습 모드예요.';
-  }
   show('title');
 }
-document.querySelectorAll('.mode-opt').forEach(b => b.addEventListener('click', () => {
-  pickedMode = b.dataset.mode; beep('tap');
-  document.querySelectorAll('.mode-opt').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
-}));
 $('btn-start').addEventListener('click', async () => {
   const name = cleanName($('dog-name').value);
   if (!name) { toast('강아지 이름을 먼저 지어 주세요! 🐾'); $('dog-name').focus(); return; }
@@ -1196,7 +1044,7 @@ $('btn-start').addEventListener('click', async () => {
     const ok = await confirmBox('🤔', '새로 시작할까요?', '하던 기록이 지워져요.', '새로 시작', '취소');
     if (!ok) return;
   }
-  startNew(name, pickedMode);
+  startNew(name);
 });
 $('dog-name').addEventListener('keydown', e => { if (e.key === 'Enter') $('btn-start').click(); });
 $('btn-resume').addEventListener('click', () => { const s = store.get(SAVE_KEY); if (s) { G = s; resume(); } });
@@ -1205,18 +1053,16 @@ $('btn-discard').addEventListener('click', async () => {
   if (ok) { store.del(SAVE_KEY); G = null; renderTitle(); }
 });
 $('btn-home').addEventListener('click', async () => {
-  if (G && G.screen !== 'report') {
+  if (G && G.screen !== 'ending') {
     const ok = await confirmBox('🏠', '처음 화면으로 갈까요?', '지금까지 한 것은 저장돼요. 처음 화면에서 "이어서 하기"를 누르면 계속할 수 있어요.', '처음 화면으로', '계속하기');
     if (!ok) return;
   }
   closeModal(); renderTitle();
 });
 $('btn-mute').addEventListener('click', () => setMute(!prefs.muted));
-$('btn-teacher').addEventListener('click', () => { renderTeacher(); show('teacher'); });
 
-function startNew(name, mode) {
-  G = freshGame(name, mode);
-  if (mode === 'test') { const a = (store.get(ATTEMPT_KEY) || 0) + 1; store.set(ATTEMPT_KEY, a); G.attempt = a; }
+function startNew(name) {
+  G = freshGame(name);
   diary(`🎉 ${J(name, '와/과')} 함께하는 견생 준비를 시작해요!`, 'milestone');
   save(); renderQuiz(); show('quiz');
 }
@@ -1226,9 +1072,7 @@ function resume() {
   else if (s === 'persuade') { renderPersuade(); show('persuade'); }
   else if (s === 'shop') { renderShop(); show('shop'); }
   else if (s === 'game') { enterGame(); }
-  else if (s === 'ending') { renderEnding(); show('ending'); }
-  else if (s === 'reflect') { renderReflect(); show('reflect'); }
-  else if (s === 'report') { renderReport(); show('report'); }
+  else if (s === 'ending' || s === 'reflect' || s === 'report') { if (!G.result) G.result = buildResult(); renderEnding(); show('ending'); }
   else renderTitle();
 }
 
@@ -1236,7 +1080,7 @@ function resume() {
 //  사전 퀴즈 · 가족 설득 (공통 문항 처리)
 // =====================================================
 function renderQuestion(cfg) {
-  // cfg: {opts, correct, onFirst(bool), box, fbBox, nextBtn, good(text), bad(text), testExplain}
+  // cfg: {opts, correct, onFirst(bool), box, fbBox, nextBtn, good(text), bad(text)}
   const order = shuffle(cfg.opts.map((_, i) => i));
   const btns = order.map((oi, pos) => el('button', { class: 'opt', 'data-oi': oi },
     el('span', { class: 'num', 'aria-hidden': 'true', text: pos + 1 }), el('span', { text: cfg.opts[oi] })));
@@ -1253,14 +1097,8 @@ function renderQuestion(cfg) {
       cfg.nextBtn.hidden = false; cfg.nextBtn.focus();
     } else {
       b.classList.add('wrong'); beep('wrong');
-      if (G.mode === 'test') {
-        lockAll();
-        cfg.fbBox.replaceChildren(el('div', { class: 'feedback bad' }, el('b', { text: '❌ 아쉬워요. 초록색이 정답이에요.' }), cfg.testExplain || cfg.good));
-        cfg.nextBtn.hidden = false; cfg.nextBtn.focus();
-      } else {
-        b.disabled = true;
-        cfg.fbBox.replaceChildren(el('div', { class: 'feedback bad' }, el('b', { text: '❌ 다시 생각해 봐요!' }), cfg.bad));
-      }
+      b.disabled = true;
+      cfg.fbBox.replaceChildren(el('div', { class: 'feedback bad' }, el('b', { text: '❌ 다시 생각해 봐요!' }), cfg.bad));
     }
   }));
 }
@@ -1269,14 +1107,13 @@ function renderQuiz() {
   const q = G.quiz, total = QUIZZES.length, item = QUIZZES[q.order[q.idx]];
   $('quiz-count').textContent = `퀴즈 ${q.idx + 1}/${total}`;
   $('quiz-bar').style.width = ((q.idx) / total * 100) + '%';
-  modeChip($('quiz-mode'));
   $('quiz-icon').textContent = item.icon;
   $('quiz-q').textContent = item.q;
   $('quiz-next').textContent = q.idx < total - 1 ? '다음 문제 →' : '가족 설득하러 가기 →';
   const qi = q.order[q.idx];
   renderQuestion({
     opts: item.opts, correct: item.correct, box: $('quiz-opts'), fbBox: $('quiz-fb'), nextBtn: $('quiz-next'),
-    good: item.exp, bad: '힌트: ' + item.exp.split('.')[0] + '…', testExplain: item.exp,
+    good: item.exp, bad: '힌트: ' + item.exp.split('.')[0] + '…',
     onFirst: ok => { if (q.first[qi] === null) { q.first[qi] = ok; save(); } }
   });
 }
@@ -1284,8 +1121,7 @@ $('quiz-next').addEventListener('click', () => {
   const q = G.quiz;
   if (q.idx < QUIZZES.length - 1) { q.idx++; save(); renderQuiz(); $('quiz-q').focus(); }
   else {
-    const n = q.first.filter(Boolean).length;
-    diary(`📚 사전 퀴즈 완료! 한 번에 맞힌 문제 ${n}/${QUIZZES.length}`, 'milestone');
+    diary('📚 사전 퀴즈 완료!', 'milestone');
     renderPersuade(); show('persuade');
   }
 });
@@ -1301,7 +1137,7 @@ function renderPersuade() {
   const pi = p.idx;
   renderQuestion({
     opts: item.opts, correct: item.correct, box: $('pers-opts'), fbBox: $('pers-fb'), nextBtn: $('pers-next'),
-    good: item.ok, bad: item.no, testExplain: item.no,
+    good: item.ok, bad: item.no,
     onFirst: ok => { if (p.first[pi] === null) { p.first[pi] = ok; save(); } }
   });
 }
@@ -1490,7 +1326,6 @@ function entryNode(d) { return el('div', { class: 'entry' + (d.type ? ' ' + d.ty
 
 function enterGame() {
   $('g-name').textContent = N();
-  modeChip($('g-mode'));
   $('g-stats').replaceChildren(...STAT_KEYS.map(k => el('div', { class: 'stat', id: 'st-' + k },
     el('div', { class: 'top' }, el('span', null, `${STAT_META[k].icon} ${STAT_META[k].label} `, el('span', { class: 'warn', text: '⚠' })), el('span', { id: 'stn-' + k })),
     el('div', { class: 'bar', role: 'meter', 'aria-label': STAT_META[k].label, 'aria-valuemin': 0, 'aria-valuemax': 100, id: 'stm-' + k }, el('i', { id: 'stb-' + k, style: `background:${STAT_META[k].color}` })))));
@@ -1653,13 +1488,7 @@ function stageModal(stage, first) {
 //  견생 엔딩
 // =====================================================
 function buildResult() {
-  const cs = careSummary(G.care);
-  const quizMask = QUIZZES.reduce((m, _, i) => m | (G.quiz.first[i] ? 1 << i : 0), 0);
-  const persMask = PERSUADES.reduce((m, _, i) => m | (G.pers.first[i] ? 1 << i : 0), 0);
-  const eventMask = EVENTS.reduce((m, e, i) => m | (G.events[e.id] && G.events[e.id].good ? 1 << i : 0), 0);
-  const startReserve = G.shop.budget - spent();
-  const r = { mode: G.mode === 'test' ? 1 : 0, attempt: G.attempt || 0, quizMask, persMask, reserve: startReserve, ins: G.shop.items.includes('insurance'), careScore: cs.score, minAvg: cs.minAvg, danger: cs.danger, mistakes: cs.mistakeN, eventMask };
-  return { r, cs, ev: evaluate(r), code: encodeResult(r), finishedAt: Date.now() };
+  return { cs: careSummary(G.care), finishedAt: Date.now() };
 }
 function finishCare() {
   if (!G.result) G.result = buildResult();
@@ -1672,7 +1501,7 @@ function renderEnding() {
   if (cs.score >= 80 && cs.minAvg >= 65 && cs.danger <= 1 && goodEv >= 10) e = ['🏆', '환상의 짝꿍!', `${J(n, '은/는')} 견생 내내 사랑받으며 건강하고 행복하게 지냈어요. 배부름·청결·행복·체력을 모두 골고루 챙긴 최고의 반려인이에요!`];
   else if (cs.score >= 70 && cs.minAvg >= 50) e = ['⭐', '든든한 반려인', `${J(n, '은/는')} 대체로 건강하게 잘 자랐어요. 놓친 부분을 조금만 더 챙기면 완벽해요!`];
   else if (cs.score >= 55) e = ['🏠', '노력하는 초보 반려인', `서툴렀지만 끝까지 함께했어요. ${J(n, '이/가')} 힘들어한 순간도 있었으니, 상태 막대를 더 자주 살펴봐요.`];
-  else e = ['🌧️', '준비가 더 필요해요', `${J(n, '이/가')} 많이 힘들어했어요. 반려동물을 기르는 것은 생명을 끝까지 책임지는 일이에요. 다시 연습해 봐요.`];
+  else e = ['🌧️', '준비가 더 필요해요', `${J(n, '이/가')} 많이 힘들어했어요. 반려동물을 기르는 것은 생명을 끝까지 책임지는 일이에요. 다음에 다시 함께해 봐요.`];
   $('end-em').textContent = e[0]; $('end-title').textContent = e[1];
   $('end-who').textContent = `${n}의 견생 이야기`;
   $('end-desc').textContent = e[2];
@@ -1680,308 +1509,17 @@ function renderEnding() {
   $('end-stats').replaceChildren(...STAT_KEYS.map(k => el('div', { class: 'end-stat' }, el('b', { text: cs.avg[k] }), el('span', { text: `${STAT_META[k].icon} 평균 ${STAT_META[k].label}` }))));
   document.body.dataset.stage = 3; document.body.dataset.tod = 'pm';
 }
-$('btn-to-reflect').addEventListener('click', () => { renderReflect(); show('reflect'); });
-
-// =====================================================
-//  돌아보기
-// =====================================================
-const MIN_REFLECT = 15;
-function renderReflect() {
-  $('ref-sub').textContent = G.mode === 'test' ? `세 질문에 각각 ${MIN_REFLECT}글자 이상 써야 결과를 볼 수 있어요.` : '생각을 자유롭게 써 보세요. (연습 모드에서는 비워 둬도 돼요)';
-  $('ref-list').replaceChildren(...REFLECTIONS.map((r, i) => {
-    const ta = el('textarea', { id: 'ref-' + i, maxlength: 400, placeholder: r.ph });
-    ta.value = G.reflection[i] || '';
-    const cnt = el('div', { class: 'counter', 'aria-live': 'polite' });
-    const upd = () => { const L = ta.value.trim().length; cnt.textContent = `${L}/400자` + (G.mode === 'test' ? (L >= MIN_REFLECT ? ' ✓' : ` (${MIN_REFLECT}자 이상)`) : ''); cnt.classList.toggle('ok', L >= MIN_REFLECT); };
-    ta.addEventListener('input', () => { G.reflection[i] = ta.value; upd(); save(); });
-    upd();
-    return el('div', { class: 'reflect-q' }, el('label', { for: 'ref-' + i, text: `${i + 1}. ${r.q}` }), ta, cnt);
-  }));
-}
-$('btn-to-report').addEventListener('click', () => {
-  if (G.mode === 'test') {
-    const bad = G.reflection.findIndex(t => (t || '').trim().length < MIN_REFLECT);
-    if (bad >= 0) { toast(`${bad + 1}번 질문에 ${MIN_REFLECT}글자 이상 써 주세요.`); $('ref-' + bad).focus(); return; }
-  }
-  renderReport(); show('report');
-});
-
-// =====================================================
-//  결과지
-// =====================================================
-function lvBadge(l) { return el('span', { class: 'lv lv-' + l }, `${'●'.repeat(l + 1)}${'○'.repeat(3 - l)} ${LEVELS[l]}`); }
-function renderReport() {
-  const R = G.result, { r, cs, ev } = R, n = N();
-  const d = new Date(R.finishedAt);
-  const dateStr = `${d.getFullYear()}. ${d.getMonth() + 1}. ${d.getDate()}.`;
-  const nums = {
-    know: `사전 퀴즈 한 번에 맞힘 ${popcount(r.quizMask)}/${QUIZZES.length}`,
-    plan: `가족 설득 한 번에 성공 ${popcount(r.persMask)}/${PERSUADES.length} · ${r.ins ? '보험 가입' : `병원비 비상금 ${r.reserve}p ${r.reserve >= RESERVE_GOAL ? '(충분)' : `(목표 ${RESERVE_GOAL}p 미달)`}`}`,
-    care: `돌봄 점수 ${cs.score} · 가장 낮은 평균 ${cs.minAvg} · 위험 순간 ${cs.danger}번 · 과식·잦은 목욕 ${cs.mistakeN}번`,
-    judge: `알맞은 선택 ${popcount(r.eventMask)}/${EVENTS.length}`
-  };
-  const sheet = $('sheet');
-  sheet.replaceChildren(
-    el('header', { class: 'sheet-head' },
-      el('div', null,
-        el('h1', { text: '🐾 랜선 반려견 프로젝트 결과지' }),
-        el('p', { class: 'meta', text: `실과 · 동물 기르기 | ${G.mode === 'test' ? '📝 평가 모드' : '🌱 연습 모드'}${G.mode === 'test' && G.attempt ? ` (이 기기 ${G.attempt}번째 평가)` : ''} | ${dateStr}` }),
-        el('p', { class: 'meta', text: `함께한 강아지: ${n}` })),
-      el('div', { class: 'write-in', 'aria-label': '손으로 쓰는 칸' },
-        '학년', el('span'), '반', el('span'), '번호', el('span'), '이름', el('span', { class: 'wide' }))),
-    el('section', { class: 'sec' },
-      el('h2', { text: '🏅 영역별 성취' }),
-      el('div', { class: 'area-grid' }, AREAS.map(a => el('div', { class: 'area' },
-        el('div', { class: 'hd' }, el('span', { class: 'nm', text: `${a.icon} ${a.name}` }), lvBadge(ev[a.key])),
-        el('p', { class: 'ev', text: a.desc[ev[a.key]] }),
-        el('p', { class: 'nums', text: nums[a.key] })))),
-      el('div', { class: 'total' },
-        el('div', null, el('div', { class: 'muted', text: '종합 (돌아보기 제외)' }), el('div', { class: 'big' }, lvBadge(ev.total))),
-        el('div', { class: 'code-box' }, el('small', { text: '결과 코드 (선생님께 제출)' }), el('span', { class: 'code', text: R.code }), el('small', { text: '코드에는 점수만 들어 있고, 개인정보는 없어요.' })))),
-    el('section', { class: 'sec' }, el('h2', { text: '📈 달마다 강아지 상태' }), buildChart(G.care.monthly)),
-    el('section', { class: 'sec' }, el('h2', { text: '⚡ 돌발 상황에서 나의 선택' }),
-      el('ul', { class: 'check-list' }, EVENTS.map(e => {
-        const x = G.events[e.id]; const ok = x && x.good;
-        return el('li', null, el('span', { class: 'mark ' + (ok ? 'o' : 'x'), 'aria-label': ok ? '알맞은 선택' : '아쉬운 선택', text: ok ? 'O' : 'X' }), el('span', null, `${e.title}`, x && !ok ? el('span', { class: 'muted', text: ` → 알맞은 선택: ${e.choices.find(c => c.good).t}` }) : null));
-      }))),
-    el('section', { class: 'sec' }, el('h2', { text: '📚 사전 퀴즈' }),
-      el('ul', { class: 'check-list' }, QUIZZES.map((q, i) => { const ok = !!G.quiz.first[i]; return el('li', null, el('span', { class: 'mark ' + (ok ? 'o' : 'x'), 'aria-label': ok ? '맞힘' : '틀림', text: ok ? 'O' : 'X' }), el('span', { text: q.q })); }))),
-    el('section', { class: 'sec' }, el('h2', { text: '📝 돌아보기' }),
-      REFLECTIONS.map((q, i) => el('div', { class: 'reflect-out' }, el('b', { text: `${i + 1}. ${q.q}` }), el('p', { text: (G.reflection[i] || '').trim() || '(쓰지 않음)' })))),
-    el('footer', { class: 'teacher-box' },
-      el('div', null, el('b', { text: '선생님 의견' }), el('div', { style: 'border-bottom:1.5px solid #ccc;height:28px' }), el('div', { style: 'border-bottom:1.5px solid #ccc;height:28px' })),
-      el('div', { class: 'sign', text: '확인' }))
-  );
-}
-
-function buildChart(monthly) {
-  const W = 640, H = 240, L = 34, Rr = 74, T = 12, B = 34;
-  const n = monthly.length, iw = W - L - Rr, ih = H - T - B;
-  const x = i => L + (n <= 1 ? iw / 2 : i * iw / (n - 1));
-  const y = v => T + ih - v / 100 * ih;
-  const NS = 'http://www.w3.org/2000/svg';
-  const s = (tag, a) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, a[k]); return e; };
-  const svg = s('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': '달마다 행복, 배부름, 청결, 체력 변화 그래프' });
-  [0, 50, 100].forEach(v => {
-    svg.append(s('line', { x1: L, x2: W - Rr, y1: y(v), y2: y(v), stroke: '#ECE7EF', 'stroke-width': 1 }));
-    const t = s('text', { x: L - 6, y: y(v) + 4, 'text-anchor': 'end', 'font-size': 11, fill: '#888' }); t.textContent = v; svg.append(t);
-  });
-  for (let st = 0; st < 4; st++) {
-    const i0 = st * MONTHS_PER_STAGE, i1 = i0 + MONTHS_PER_STAGE - 1;
-    if (i0 >= n) break;
-    if (st > 0) svg.append(s('line', { x1: x(i0) - iw / (n - 1) / 2, x2: x(i0) - iw / (n - 1) / 2, y1: T, y2: T + ih, stroke: '#E2DBE8', 'stroke-dasharray': '3 3' }));
-    const t = s('text', { x: (x(i0) + x(Math.min(i1, n - 1))) / 2, y: H - 10, 'text-anchor': 'middle', 'font-size': 11.5, fill: '#666', 'font-weight': 700 }); t.textContent = STAGES[st].name; svg.append(t);
-  }
-  const ends = [];
-  STAT_KEYS.forEach(k => {
-    const pts = monthly.map((m, i) => `${x(i).toFixed(1)},${y(m[k]).toFixed(1)}`).join(' ');
-    svg.append(s('polyline', { points: pts, fill: 'none', stroke: STAT_META[k].hex, 'stroke-width': 2, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }));
-    if (n) ends.push({ k, y: y(monthly[n - 1][k]) });
-  });
-  ends.sort((a, b) => a.y - b.y);
-  for (let i = 1; i < ends.length; i++) if (ends[i].y - ends[i - 1].y < 13) ends[i].y = ends[i - 1].y + 13;
-  ends.forEach(e => {
-    svg.append(s('circle', { cx: W - Rr + 8, cy: e.y - 4, r: 3.5, fill: STAT_META[e.k].hex }));
-    const t = s('text', { x: W - Rr + 15, y: e.y, 'font-size': 12, fill: '#333', 'font-weight': 700 }); t.textContent = STAT_META[e.k].label; svg.append(t);
-  });
-  const cross = s('line', { y1: T, y2: T + ih, stroke: '#999', 'stroke-width': 1, opacity: 0 }); svg.append(cross);
-  const dots = STAT_KEYS.map(k => { const c = s('circle', { r: 4.5, fill: STAT_META[k].hex, stroke: '#fff', 'stroke-width': 2, opacity: 0 }); svg.append(c); return c; });
-  const wrap = el('div', { class: 'chart-wrap' });
-  const tip = el('div', { class: 'tip', role: 'presentation' });
-  const hit = s('rect', { x: L - 10, y: T, width: iw + 20, height: ih, fill: 'transparent' }); svg.append(hit);
-  const move = ev => {
-    const rect = svg.getBoundingClientRect();
-    const px = (ev.clientX - rect.left) / rect.width * W;
-    const i = Math.max(0, Math.min(n - 1, Math.round((px - L) / (iw / Math.max(1, n - 1)))));
-    const m = monthly[i]; if (!m) return;
-    cross.setAttribute('x1', x(i)); cross.setAttribute('x2', x(i)); cross.setAttribute('opacity', 1);
-    STAT_KEYS.forEach((k, j) => { dots[j].setAttribute('cx', x(i)); dots[j].setAttribute('cy', y(m[k])); dots[j].setAttribute('opacity', 1); });
-    tip.replaceChildren(el('b', { text: `${STAGES[m.stage].name} ${m.month}달째` }), ...STAT_KEYS.map(k => el('div', null, el('span', null, el('i', { style: `background:${STAT_META[k].hex}` }), STAT_META[k].label), el('span', { text: m[k] }))));
-    tip.style.display = 'block';
-    const lx = x(i) / W * rect.width;
-    tip.style.left = Math.min(rect.width - 150, Math.max(0, lx + 12)) + 'px'; tip.style.top = '8px';
-  };
-  const leave = () => { tip.style.display = 'none'; cross.setAttribute('opacity', 0); dots.forEach(d => d.setAttribute('opacity', 0)); };
-  hit.addEventListener('pointermove', move); hit.addEventListener('pointerdown', move); hit.addEventListener('pointerleave', leave);
-  wrap.append(el('div', { class: 'chart-legend' }, STAT_KEYS.map(k => el('span', null, el('i', { style: `background:${STAT_META[k].hex}` }), STAT_META[k].label))), svg, tip);
-  const table = el('table', { class: 'simple' },
-    el('thead', null, el('tr', null, el('th', { text: '시기' }), STAT_KEYS.map(k => el('th', { text: STAT_META[k].label })))),
-    el('tbody', null, monthly.map(m => el('tr', null, el('td', { text: `${STAGES[m.stage].name} ${m.month}달` }), STAT_KEYS.map(k => el('td', { text: m[k] }))))));
-  return el('div', null, wrap, el('details', { class: 'tbl' }, el('summary', { text: '표로 보기' }), table),
-    el('p', { class: 'muted', style: 'margin-top:4px', text: '각 달을 마무리할 때(재우기 직전)의 상태예요.' }));
-}
-
-function copyText(text) {
-  const fallback = () => {
-    const ta = el('textarea', { style: 'position:fixed;left:-9999px' }); ta.value = text; document.body.append(ta); ta.select();
-    let ok = false; try { ok = document.execCommand('copy'); } catch (e) { } ta.remove(); return ok;
-  };
-  if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text).then(() => true, () => fallback());
-  return Promise.resolve(fallback());
-}
-$('btn-copy').addEventListener('click', async () => {
-  const { r, cs, ev, code } = G.result;
-  const lines = [
-    `[랜선 반려견 프로젝트 결과] ${G.mode === 'test' ? '평가 모드' : '연습 모드'}`,
-    `결과 코드: ${code}`,
-    `강아지 이름: ${N()}`,
-    ...AREAS.map(a => `${a.name}: ${LEVELS[ev[a.key]]}`),
-    `종합: ${LEVELS[ev.total]}`,
-    '',
-    ...REFLECTIONS.map((q, i) => `${i + 1}. ${q.q}\n→ ${(G.reflection[i] || '').trim() || '(쓰지 않음)'}`)
-  ];
-  const ok = await copyText(lines.join('\n'));
-  toast(ok ? '결과를 복사했어요! 선생님이 알려 준 곳에 붙여 넣으세요.' : '복사가 안 돼요. 결과 코드를 직접 옮겨 적어 주세요.', ok ? 'info' : '');
-});
-$('btn-print').addEventListener('click', () => window.print());
 $('btn-new').addEventListener('click', async () => {
-  const ok = await confirmBox('🔄', '처음부터 다시 할까요?', '이 결과지는 사라져요. 필요하면 먼저 인쇄하거나 결과 코드를 적어 두세요.', '다시 하기', '취소');
+  const ok = await confirmBox('🔄', '처음부터 다시 할까요?', '새 강아지와 처음부터 시작해요.', '다시 하기', '취소');
   if (!ok) return;
   store.del(SAVE_KEY); G = null; $('dog-name').value = ''; renderTitle();
 });
 
 // =====================================================
-//  교사용 화면
-// =====================================================
-function teacherRows() { return store.get(TEACHER_KEY) || []; }
-function renderTeacher() {
-  const base = location.href.split('#')[0].split('?')[0];
-  const T = $('teacher');
-  const rubricTable = el('table', { class: 'rubric' },
-    el('thead', null, el('tr', null, el('th', { text: '영역' }), el('th', { text: '근거 자료' }), [3, 2, 1, 0].map(l => el('th', { text: LEVELS[l] })))),
-    el('tbody', null,
-      AREAS.map(a => el('tr', null, el('th', { text: `${a.icon} ${a.name}` }), el('td', { text: a.what }), [3, 2, 1, 0].map(l => el('td', { text: a.desc[l] })))),
-      el('tr', null, el('th', { text: '📝 돌아보기' }), el('td', { text: '서술 3문항 (교사 채점)' }),
-        el('td', { text: '돌봄 경험을 근거로 어려움·해결 과정과 구체적인 약속을 쓰고, 생명 존중과 책임의 까닭을 밝힘' }),
-        el('td', { text: '경험과 약속을 대체로 구체적으로 씀' }),
-        el('td', { text: '경험이나 약속 중 일부만 씀' }),
-        el('td', { text: '내용이 매우 짧거나 질문과 관계없음' }))));
-  const cutTable = el('table', { class: 'rubric' },
-    el('thead', null, el('tr', null, el('th', { text: '영역' }), [3, 2, 1, 0].map(l => el('th', { text: LEVELS[l] })))),
-    el('tbody', null,
-      el('tr', null, el('th', { text: '지식' }), el('td', { text: '8문항 모두' }), el('td', { text: '6~7문항' }), el('td', { text: '4~5문항' }), el('td', { text: '3문항 이하' })),
-      el('tr', null, el('th', { text: '준비·계획' }), el('td', { text: '설득 3 + 병원비 대비(보험 또는 비상금 20p↑)' }), el('td', { text: '합계 3' }), el('td', { text: '합계 2' }), el('td', { text: '합계 1 이하' })),
-      el('tr', null, el('th', { text: '돌봄 실천' }), el('td', { text: '돌봄 점수 80↑, 최저 평균 65↑, 위험 순간 1번 이하' }), el('td', { text: '돌봄 점수 70↑, 최저 평균 50↑' }), el('td', { text: '돌봄 점수 55↑' }), el('td', { text: '55 미만' })),
-      el('tr', null, el('th', { text: '상황 판단' }), el('td', { text: '11~12개' }), el('td', { text: '9~10개' }), el('td', { text: '6~8개' }), el('td', { text: '5개 이하' })),
-      el('tr', null, el('th', { text: '종합' }), el('td', { text: '4영역 합 11~12' }), el('td', { text: '8~10' }), el('td', { text: '5~7' }), el('td', { text: '4 이하' }))));
-
-  const codeIn = el('input', { class: 't-input', placeholder: 'XXXX-XXXX-XXXX-XXXX (여러 개는 쉼표로)', autocomplete: 'off', 'aria-label': '결과 코드' });
-  const labelIn = el('input', { class: 't-label', placeholder: '번호(선택)', maxlength: 10, 'aria-label': '구분 표시' });
-  const msg = el('p', { class: 't-msg', 'aria-live': 'polite' });
-  const tableBox = el('div', { class: 'scroll-x' });
-  const iaBox = el('div');
-  const add = () => {
-    const raw = codeIn.value.trim(); if (!raw) return;
-    const codes = raw.split(/[\n,;]+/).map(s => s.trim()).filter(Boolean);
-    const rows = teacherRows(); let added = 0, errs = [];
-    codes.forEach(cd => {
-      const dres = decodeResult(cd);
-      if (!dres.ok) { errs.push(`${cd}: ${dres.err}`); return; }
-      const norm = cd.toUpperCase().replace(/[\s-]/g, '').replace(/O/g, '0').replace(/[IL]/g, '1').match(/.{4}/g).join('-');
-      if (rows.some(x => x.code === norm)) { errs.push(`${norm}: 이미 추가한 코드예요.`); return; }
-      rows.push({ code: norm, label: codes.length === 1 ? labelIn.value.trim() : '' }); added++;
-    });
-    store.set(TEACHER_KEY, rows);
-    msg.className = 't-msg ' + (errs.length ? 'err' : 'ok');
-    msg.textContent = (added ? `${added}개 추가했어요. ` : '') + errs.join(' / ');
-    if (added) { codeIn.value = ''; labelIn.value = ''; }
-    drawRows(); codeIn.focus();
-  };
-  codeIn.addEventListener('keydown', e => { if (e.key === 'Enter') add(); });
-  labelIn.addEventListener('keydown', e => { if (e.key === 'Enter') add(); });
-
-  function drawRows() {
-    const rows = teacherRows().map(x => ({ ...x, d: decodeResult(x.code) })).filter(x => x.d.ok);
-    if (!rows.length) { tableBox.replaceChildren(el('p', { class: 'muted', text: '아직 추가한 코드가 없어요.' })); iaBox.replaceChildren(); return; }
-    const t = el('table', { class: 'simple' },
-      el('thead', null, el('tr', null, ['구분', '코드', '모드', '지식', '준비·계획', '돌봄 실천', '상황 판단', '종합', ''].map(h => el('th', { text: h })))),
-      el('tbody', null, rows.map((x, idx) => {
-        const { r, ev } = x.d;
-        return el('tr', null,
-          el('td', { text: x.label || '-' }), el('td', { style: 'font-family:monospace', text: x.code }),
-          el('td', { text: r.mode === 'test' ? `평가${r.attempt ? ` (${r.attempt}회)` : ''}` : '연습' }),
-          el('td', { text: `${LEVELS[ev.know]} (${popcount(r.quizMask)}/8)` }),
-          el('td', { text: `${LEVELS[ev.plan]} (설득 ${popcount(r.persMask)}, ${r.ins ? '보험' : '비상금 ' + r.reserve + 'p'})` }),
-          el('td', { text: `${LEVELS[ev.care]} (${r.careScore}점, 최저 ${r.minAvg}, 위험 ${r.danger})` }),
-          el('td', { text: `${LEVELS[ev.judge]} (${popcount(r.eventMask)}/12)` }),
-          el('td', null, el('b', { text: LEVELS[ev.total] })),
-          el('td', null, el('button', { class: 'link-btn', 'aria-label': '이 줄 지우기', onclick: () => { store.set(TEACHER_KEY, teacherRows().filter(y => y.code !== x.code)); drawRows(); } }, '지우기')));
-      })));
-    tableBox.replaceChildren(t);
-    const pct = (getMask, i) => Math.round(rows.filter(x => getMask(x.d.r) & (1 << i)).length / rows.length * 100);
-    const cell = (title, p) => el('div', null, el('b', { text: title }), el('span', { class: 'pct', text: p + '%' }), el('div', { class: 'mini' }, el('i', { style: `width:${p}%` })));
-    iaBox.replaceChildren(
-      el('h3', { text: `📊 문항 분석 (${rows.length}명) — 처음에 맞힌 비율` }),
-      el('p', { class: 'muted', text: '정답률이 낮은 문항은 다음 시간에 함께 짚어 보세요.' }),
-      el('div', { class: 'ia' }, QUIZZES.map((q, i) => cell(`퀴즈 ${i + 1}. ${q.q.slice(0, 18)}…`, pct(r => r.quizMask, i)))),
-      el('div', { class: 'ia', style: 'margin-top:8px' }, EVENTS.map((e, i) => cell(`상황 ${i + 1}. ${e.title}`, pct(r => r.eventMask, i)))));
-  }
-  const csv = () => {
-    const rows = teacherRows().map(x => ({ ...x, d: decodeResult(x.code) })).filter(x => x.d.ok);
-    if (!rows.length) { msg.className = 't-msg err'; msg.textContent = '내려받을 결과가 없어요.'; return; }
-    const head = ['구분', '코드', '모드', '평가 시도', '지식', '퀴즈 정답 수', '준비·계획', '설득 성공 수', '보험', '비상금', '돌봄 실천', '돌봄 점수', '최저 평균', '위험 순간', '실수', '상황 판단', '알맞은 선택 수', '종합', ...QUIZZES.map((_, i) => `퀴즈${i + 1}`), ...EVENTS.map((_, i) => `상황${i + 1}`)];
-    const q = v => `"${String(v).replace(/"/g, '""')}"`;
-    const body = rows.map(x => { const { r, ev } = x.d; return [x.label, x.code, r.mode === 'test' ? '평가' : '연습', r.attempt, LEVELS[ev.know], popcount(r.quizMask), LEVELS[ev.plan], popcount(r.persMask), r.ins ? 'O' : 'X', r.reserve, LEVELS[ev.care], r.careScore, r.minAvg, r.danger, r.mistakes, LEVELS[ev.judge], popcount(r.eventMask), LEVELS[ev.total], ...QUIZZES.map((_, i) => r.quizMask >> i & 1 ? 'O' : 'X'), ...EVENTS.map((_, i) => r.eventMask >> i & 1 ? 'O' : 'X')].map(q).join(','); });
-    const blob = new Blob(['﻿' + [head.map(q).join(','), ...body].join('\r\n')], { type: 'text/csv;charset=utf-8' });
-    const a = el('a', { href: URL.createObjectURL(blob), download: '랜선반려견_결과.csv' }); document.body.append(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
-  };
-  const clearAll = async () => { const ok = await confirmBox('🗑️', '목록을 모두 지울까요?', '이 기기에 저장된 코드 목록이 모두 지워져요.', '모두 지우기', '취소'); if (ok) { store.del(TEACHER_KEY); drawRows(); } };
-  const linkRow = (label, url) => el('div', { class: 'link-box', style: 'margin-top:8px' }, el('b', { style: 'min-width:70px', text: label }), el('code', { text: url }),
-    el('button', { class: 'btn small ghost', onclick: async () => { const ok = await copyText(url); toast(ok ? '링크를 복사했어요.' : '복사가 안 돼요. 직접 선택해 복사해 주세요.', ok ? 'info' : ''); } }, '복사'));
-
-  T.replaceChildren(
-    el('div', { class: 'row', style: 'justify-content:space-between' },
-      el('h1', { style: 'font-size:24px;color:var(--brown);background:rgba(255,255,255,.9);padding:6px 18px;border-radius:99px', text: '👩‍🏫 선생님용 안내' }),
-      el('button', { class: 'btn small ghost', onclick: () => { history.replaceState(null, '', location.pathname + location.search); renderTitle(); } }, '← 학생 화면')),
-    el('section', { class: 't-card' },
-      el('h2', { text: '🔒 개인정보 보호' }),
-      el('ul', null,
-        el('li', { text: '학생 이름·번호·학교 등 어떤 개인정보도 입력받지 않아요. 학생은 강아지 이름만 지어요.' }),
-        el('li', { text: '서버도, 로그인도, 분석 도구도 없어요. 페이지 자체에 외부 연결을 막는 보안 정책(CSP)이 들어 있어 어떤 내용도 인터넷으로 보낼 수 없어요. 글꼴·이미지도 외부에서 불러오지 않아요.' }),
-        el('li', { text: '진행 상황은 수업이 끊겨도 이어 할 수 있도록 그 기기의 브라우저 안에만 저장돼요. 결과지에서 "처음부터 다시"를 누르면 지워져요. 함께 쓰는 기기라면 수업이 끝날 때 눌러 주세요.' }),
-        el('li', { text: '평가 결과는 "결과 코드"(점수만 담긴 16글자)로 확인해요. 학생은 결과지를 인쇄하거나, 코드를 학급 게시판·과제함 등 선생님이 정한 곳에 제출해요.' }))),
-    el('section', { class: 't-card' },
-      el('h2', { text: '🔗 수업용 링크' }),
-      el('p', { text: '링크에 모드를 붙이면 학생이 모드를 고를 수 없게 고정돼요.' }),
-      linkRow('평가 모드', base + '?mode=test'), linkRow('연습 모드', base + '?mode=practice'), linkRow('선택 가능', base)),
-    el('section', { class: 't-card' },
-      el('h2', { text: '🧭 활동 흐름 (약 30~35분)' }),
-      el('ol', null,
-        el('li', { text: '사전 퀴즈 8문항 — 건강 신호, 수명, 먹이, 동물등록, 목줄 2m, 펫티켓, 목욕 주기, 낯선 개 대하기' }),
-        el('li', { text: '가족 설득 3장면 — 돌봄 역할·비용·생명 존중을 구체적으로 약속하기 (한 번에 설득한 수만큼 포인트를 더 받아요)' }),
-        el('li', { text: '용품 준비 — 저금통 100p + 첫 대답에 설득한 가족 1명당 10p(최대 130p). 쇼핑몰처럼 상품을 장바구니에 담아요. "엄마의 장보기 쪽지"에 있는 잠자리·밥그릇·배변용품·목줄(종류마다 싼 것/좋은 것)은 꼭 담아야 결제돼요. 놀이·관리 용품 4종과 보험(30p)은 선택이고, 남은 포인트는 비상금이 돼요. 모두 살 수는 없어서 우선순위를 정해야 해요. 예방접종·건강검진 때 보험이 없으면 비상금 10p씩 쓰여요.' }),
-        el('li', { text: '돌봄 시뮬레이션 — 아기 강아지→어린 강아지→성견→노견, 단계마다 4달. 한 달에 3~6번 돌보고, 단계마다 3번씩 모든 학생이 같은 돌발 상황을 만나요(총 12개).' }),
-        el('li', { text: '돌아보기 서술 3문항 → 결과지(인쇄·PDF) 및 결과 코드' })),
-      el('h3', { text: '연습 모드와 평가 모드의 차이' }),
-      el('ul', null,
-        el('li', { text: '연습 모드: 퀴즈·설득에서 틀리면 다시 고를 수 있어요. 돌아보기는 비워 둘 수 있어요.' }),
-        el('li', { text: '평가 모드: 처음 고른 답으로 바로 채점하고 정답과 설명을 보여 줘요. 돌아보기는 문항마다 15자 이상 써야 해요. 같은 기기에서 평가를 몇 번째 했는지 코드에 함께 기록돼요.' }),
-        el('li', { text: '두 모드 모두 "처음 고른 답"을 기준으로 채점해요. 코드에 모드가 기록되니 평가에는 평가 모드 코드만 받으세요.' }))),
-    el('section', { class: 't-card' },
-      el('h2', { text: '📋 평가 기준' }),
-      el('p', { class: 'muted', text: '학교 교육과정의 실과 "동물 기르기" 관련 성취기준에 맞게 조정해 사용하세요. 돌아보기 서술은 앱이 채점하지 않아요.' }),
-      el('div', { class: 'scroll-x' }, rubricTable),
-      el('h3', { text: '앱이 매기는 단계 기준' }),
-      el('div', { class: 'scroll-x' }, cutTable),
-      el('p', { class: 'muted', style: 'margin-top:8px', text: '돌봄 점수 = 돌볼 때마다 기록한 4가지 상태 평균 − (과식·잦은 목욕 1번당 2점). 최저 평균 = 4가지 상태 평균 가운데 가장 낮은 값(골고루 돌봤는지). 위험 순간 = 어느 상태라도 15 아래로 떨어진 횟수.' })),
-    el('section', { class: 't-card' },
-      el('h2', { text: '🔍 결과 코드 확인' }),
-      el('p', { text: '코드를 넣으면 영역별 단계가 나와요. 여러 개를 쉼표나 줄바꿈으로 구분해 한꺼번에 붙여 넣어도 돼요. 목록은 이 기기에만 저장돼요.' }),
-      el('div', { class: 'row', style: 'margin-top:10px' }, labelIn, codeIn, el('button', { class: 'btn small blue', onclick: add }, '추가')),
-      msg, tableBox,
-      el('div', { class: 'row', style: 'margin-top:10px' }, el('button', { class: 'btn small green', onclick: csv }, '⬇ CSV 내려받기'), el('button', { class: 'btn small ghost', onclick: clearAll }, '목록 모두 지우기')),
-      iaBox)
-  );
-  drawRows();
-}
-
-// =====================================================
 //  시작
 // =====================================================
 setMute(prefs.muted);
-if (location.hash === '#teacher') { renderTeacher(); show('teacher'); }
-else renderTitle();
-window.addEventListener('beforeprint', () => { if (G && G.result && !$('screen-report').classList.contains('active')) { renderReport(); show('report'); } });
+renderTitle();
 
 </script>
 </body>
